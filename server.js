@@ -459,19 +459,19 @@ app.get('/slakt', requireAuth, (req, res) => {
   res.render('slakt', { autentiserad, admin: !!req.session.admin, startPerson, lang });
 });
 
-app.get('/api/slakt/topola.json', async (req, res) => {
+app.get('/api/slakt/topola.json', requireAuth, async (req, res) => {
   try {
     const data = await slakt.hamtaTopolaJson('full', supabase);
     if (!data) return res.status(503).json({ error: 'JSON ej tillgänglig.' });
     res.setHeader('Content-Type', 'application/json');
-    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.setHeader('Cache-Control', 'private, max-age=300');
     res.json(data);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-app.get('/api/slakt/export.xlsx', async (req, res) => {
+app.get('/api/slakt/export.xlsx', requireAuth, async (req, res) => {
   try {
     const buf = await slakt.hamtaKanoniskXlsx(supabase);
     const datum = new Date().toISOString().slice(0, 10);

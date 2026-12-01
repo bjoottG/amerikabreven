@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – Släktträd</title>
+  <link rel="stylesheet" href="/css/stil.css">
+  <style>
+    .admin-slakt-wrap {
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    .admin-sektion {
+      background: var(--papper);
+      border: 1px solid var(--linje);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .admin-sektion h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--brun);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--linje-ljus);
+      padding-bottom: 0.5rem;
+    }
+    .admin-stat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .stat-ruta {
+      background: var(--papper-mork);
+      border: 1px solid var(--linje-ljus);
+      border-radius: 4px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .stat-antal {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--brun);
+      display: block;
+    }
+    .stat-etikett {
+      font-size: 0.82rem;
+      color: var(--text-ljus);
+      font-style: italic;
+    }
+    .upload-yta {
+      border: 2px dashed var(--linje);
+      border-radius: 6px;
+      padding: 2rem;
+      text-align: center;
+      background: var(--papper-mork);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-yta.drag-over {
+      border-color: var(--brun);
+      background: var(--papper-djup);
+    }
+    .upload-yta p { color: var(--text-ljus); font-style: italic; margin-bottom: 0.5rem; }
+    .upload-yta .upload-ikon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+    input[type="file"] { display: none; }
+
+    .ladda-upp-knapp {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1.4rem;
+      background: var(--brun);
+      color: var(--papper);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .ladda-upp-knapp:hover { background: var(--brun-ljus); }
+    .ladda-upp-knapp:disabled {
+      background: var(--linje);
+      cursor: not-allowed;
+    }
+
+    #filnamn-visning {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-ljus);
+      font-style: italic;
+    }
+
+    #resultat {
+      margin-top: 1rem;
+    }
+    .import-ok {
+      background: #d4edda;
+      border: 1px solid #92c5a0;
+      border-radius: 4px;
+      padding: 1rem;
+      color: #1a5c28;
+    }
+    .import-ok strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+    .import-fel {
+      background: #fde8e8;
+      border: 1px solid #e5a0a0;
+      border-radius: 4px;
+      padding: 1rem;
+      color: var(--rodbrunt);
+    }
+    .import-fel strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+    .fel-lista {
+      font-size: 0.88rem;
+      margin: 0.5rem 0 0 1rem;
+      line-height: 1.6;
+    }
+    .export-lankar { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .export-lank {
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--linje);
+      border-radius: 4px;
+      color: var(--brun);
+      text-decoration: none;
+      font-size: 0.92rem;
+      background: var(--papper-mork);
+      transition: background 0.15s;
+    }
+    .export-lank:hover { background: var(--papper-djup); }
+
+    .info-rad { font-size: 0.87rem; color: var(--text-ljus); margin-bottom: 0.5rem; }
+
+    #progress { display: none; margin-top: 0.75rem; color: var(--text-ljus); font-style: italic; font-size: 0.92rem; }
+
+    .varning-banner {
+      background: #fff8e6;
+      border: 1px solid #e5c46a;
+      border-radius: 6px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.5rem;
+      color: #7a5a00;
+      font-size: 0.9rem;
+    }
+    .varning-banner strong { display: block; margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1><a href="/" class="header-lank">Amerikabreven</a></h1>
+      <nav>
+        <a href="/admin/gastbok">Gästbok</a>
+        <a href="/admin/loggar">Loggar</a>
+        <a href="/admin/slakt" class="aktiv-nav">Släktträd</a>
+        <a href="/admin/status">Status</a>
+        <a href="/admin/logout">Logga ut</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-slakt-wrap">
+    <% if (supabaseFel) { %>
+    <div class="varning-banner">
+      <strong>⚠ Import ej tillgänglig</strong>
+      <%= supabaseFel %>
+    </div>
+    <% } %>
+
+    <div class="admin-sektion">
+      <h2>Nuvarande träd</h2>
+      <div class="admin-stat">
+        <div class="stat-ruta">
+          <span class="stat-antal" id="stat-personer"><%= statistik.personer %></span>
+          <span class="stat-etikett">personer</span>
+        </div>
+        <div class="stat-ruta">
+          <span class="stat-antal" id="stat-familjer"><%= statistik.familjer %></span>
+          <span class="stat-etikett">familjer</span>
+        </div>
+        <div class="stat-ruta">
+          <span class="stat-antal" id="stat-levande"><%= statistik.levande %></span>
+          <span class="stat-etikett">levande (filtreras)</span>
+        </div>
+      </div>
+      <div class="info-rad">Senast uppdaterat: <%= statistik.uppdaterad || 'okänt' %></div>
+      <div class="export-lankar">
+        <a href="/api/admin/slakt/export.xlsx" class="export-lank">⬇ Export (komplett)</a>
+        <a href="/api/slakt/export.xlsx" class="export-lank">⬇ Export (publik)</a>
+        <a href="/slakt" class="export-lank">🌳 Visa trädet</a>
+      </div>
+    </div>
+
+    <div class="admin-sektion">
+      <h2>Importera nytt Excel-underlag</h2>
+      <p class="info-rad">Ladda upp en uppdaterad <em>slaktrad.xlsx</em>. Filen valideras innan lagring.</p>
+
+      <div class="upload-yta" id="drop-yta" role="button" tabindex="0">
+        <span class="upload-ikon">📂</span>
+        <p>Dra och släpp xlsx-filen här, eller klicka för att välja</p>
+        <input type="file" id="fil-input" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </div>
+      <div id="filnamn-visning"></div>
+      <button id="importera-knapp" class="ladda-upp-knapp" disabled>Validera och importera</button>
+      <div id="progress">Importerar…</div>
+      <div id="resultat"></div>
+    </div>
+
+    <div class="admin-sektion">
+      <h2>Supabase-tabeller</h2>
+      <p class="info-rad">Import kräver att dessa tabeller finns i Supabase:</p>
+      <pre style="font-size:0.78rem;background:var(--papper-mork);padding:0.75rem;border-radius:4px;overflow-x:auto;line-height:1.5;color:var(--text)">CREATE TABLE IF NOT EXISTS slakt_json (
+  typ TEXT PRIMARY KEY,
+  data JSONB NOT NULL,
+  uppdaterad TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS slakt_revisionslogg (
+  id SERIAL PRIMARY KEY,
+  datum TIMESTAMPTZ DEFAULT NOW(),
+  filnamn TEXT,
+  antal_personer INTEGER,
+  antal_relationer INTEGER,
+  xlsx_base64 TEXT
+);</pre>
+    </div>
+  </div>
+
+  <script>
+    let valdFil = null;
+
+    const dropYta = document.getElementById('drop-yta');
+    const filInput = document.getElementById('fil-input');
+    const filnamnVisning = document.getElementById('filnamn-visning');
+    const importeraKnapp = document.getElementById('importera-knapp');
+    const resultatDiv = document.getElementById('resultat');
+    const progressDiv = document.getElementById('progress');
+
+    function sattFil(fil) {
+      if (!fil || !fil.name.endsWith('.xlsx')) {
+        filnamnVisning.textContent = 'Fel: Välj en .xlsx-fil.';
+        importeraKnapp.disabled = true;
+        valdFil = null;
+        return;
+      }
+      valdFil = fil;
+      filnamnVisning.textContent = `Vald: ${fil.name} (${(fil.size / 1024).toFixed(0)} KB)`;
+      importeraKnapp.disabled = false;
+      resultatDiv.innerHTML = '';
+    }
+
+    dropYta.addEventListener('click', () => filInput.click());
+    dropYta.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') filInput.click(); });
+    filInput.addEventListener('change', e => sattFil(e.target.files[0]));
+
+    dropYta.addEventListener('dragover', e => { e.preventDefault(); dropYta.classList.add('drag-over'); });
+    dropYta.addEventListener('dragleave', () => dropYta.classList.remove('drag-over'));
+    dropYta.addEventListener('drop', e => {
+      e.preventDefault();
+      dropYta.classList.remove('drag-over');
+      sattFil(e.dataTransfer.files[0]);
+    });
+
+    importeraKnapp.addEventListener('click', async () => {
+      if (!valdFil) return;
+      importeraKnapp.disabled = true;
+      progressDiv.style.display = 'block';
+      resultatDiv.innerHTML = '';
+
+      const fd = new FormData();
+      fd.append('fil', valdFil, valdFil.name);
+
+      try {
+        const r = await fetch('/api/admin/slakt/import', { method: 'POST', body: fd });
+        const data = await r.json();
+        progressDiv.style.display = 'none';
+
+        if (data.ok) {
+          const fore = data.fore;
+          const efter = data.efter;
+          const diffPers = efter.personer - fore.personer;
+          const diffFam = efter.relationer - fore.relationer;
+          resultatDiv.innerHTML = `
+            <div class="import-ok">
+              <strong>Import lyckades!</strong>
+              ${fore.personer > 0
+                ? `${fore.personer} → ${efter.personer} personer (${diffPers >= 0 ? '+' : ''}${diffPers}),
+                   ${fore.relationer} → ${efter.relationer} familjer (${diffFam >= 0 ? '+' : ''}${diffFam})`
+                : `${efter.personer} personer, ${efter.relationer} familjer importerade.`
+              }
+            </div>`;
+          // Uppdatera statistik på sidan
+          document.getElementById('stat-personer').textContent = efter.personer;
+          document.getElementById('stat-familjer').textContent = efter.relationer;
+        } else {
+          const felLista = (data.fel || ['Okänt fel.']).map(f => `<li>${f}</li>`).join('');
+          resultatDiv.innerHTML = `
+            <div class="import-fel">
+              <strong>Import avvisad – ${data.fel?.length || 1} fel hittades:</strong>
+              <ol class="fel-lista">${felLista}</ol>
+            </div>`;
+        }
+      } catch (err) {
+        progressDiv.style.display = 'none';
+        resultatDiv.innerHTML = `<div class="import-fel"><strong>Nätverksfel:</strong> ${err.message}</div>`;
+      }
+
+      importeraKnapp.disabled = false;
+    });
+  </script>
+</body>
+</html>

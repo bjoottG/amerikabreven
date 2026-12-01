@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amerikabreven – <%= lang === 'en' ? 'Terms of Access' : 'Användarvillkor' %></title>
+  <link rel="stylesheet" href="/css/stil.css">
+</head>
+<body>
+  <div class="login-omslag">
+    <div class="villkor-kort">
+      <div class="kort-lang">
+        <a href="/villkor?lang=sv" class="kort-lang-knapp <%= lang === 'sv' ? 'aktiv' : '' %>">
+          <span class="kort-lang-flagga">🇸🇪</span> Svenska
+        </a>
+        <span class="kort-lang-sep">|</span>
+        <a href="/villkor?lang=en" class="kort-lang-knapp <%= lang === 'en' ? 'aktiv' : '' %>">
+          <span class="kort-lang-flagga">🇬🇧</span> English
+        </a>
+      </div>
+
+      <% if (lang === 'sv') { %>
+        <h1 class="villkor-rubrik">Användarvillkor och upphovsrätt</h1>
+        <p class="villkor-underrubrik">Läs igenom villkoren innan du fortsätter.</p>
+        <div class="villkor-text">
+          <h3>Villkor för tillgång till materialet</h3>
+          <ol>
+            <li>Materialet på denna webbplats – brev, översättningar, inskannade dokument och sammanfattningar – är uteslutande avsett för <strong>personligt bruk</strong> av den person som fått tillgång via lösenord.</li>
+            <li>Det är <strong>förbjudet</strong> att sprida, publicera, dela eller på annat sätt tillgängliggöra materialet för utomstående, oavsett medium eller syfte.</li>
+            <li>Materialet får <strong>inte</strong> användas för kommersiella syften eller för träning av AI-modeller.</li>
+          </ol>
+          <p class="villkor-kontakt">Frågor om materialet: <a href="mailto:bjorn.otterberg@gmail.com">bjorn.otterberg@gmail.com</a></p>
+        </div>
+        <form method="POST" action="/villkor">
+          <input type="hidden" name="lang" value="sv">
+          <div class="villkor-checkbox-rad">
+            <input type="checkbox" id="godkanner" name="godkanner" value="1" required>
+            <label for="godkanner">Jag har läst och godkänner villkoren. Jag lovar att inte sprida eller publicera materialet utan skriftligt tillstånd.</label>
+          </div>
+          <button type="submit" class="villkor-knapp">Gå vidare till breven</button>
+        </form>
+      <% } else { %>
+        <h1 class="villkor-rubrik">Terms of Access &amp; Copyright Notice</h1>
+        <p class="villkor-underrubrik">Please read the following terms before continuing.</p>
+        <div class="villkor-text">
+          <h3>Terms of Access</h3>
+          <ol>
+            <li>The material on this website – letters, translations, scanned documents and summaries – is intended solely for the <strong>personal use</strong> of the individual who has been granted access via password.</li>
+            <li>It is <strong>strictly prohibited</strong> to distribute, publish, share, or otherwise make the material available to third parties, regardless of medium or purpose.</li>
+            <li>The material may <strong>not</strong> be used for commercial purposes or for training AI models.</li>
+          </ol>
+          <p class="villkor-kontakt">Questions about the material: <a href="mailto:bjorn.otterberg@gmail.com">bjorn.otterberg@gmail.com</a></p>
+        </div>
+        <form method="POST" action="/villkor">
+          <input type="hidden" name="lang" value="en">
+          <div class="villkor-checkbox-rad">
+            <input type="checkbox" id="godkanner" name="godkanner" value="1" required>
+            <label for="godkanner">I have read and agree to these terms. I promise not to redistribute or publish any material without prior written permission.</label>
+          </div>
+          <button type="submit" class="villkor-knapp">Continue to the letters</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

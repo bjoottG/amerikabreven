@@ -5,6 +5,161 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %> – Amerikabreven</title>
   <link rel="stylesheet" href="/css/stil.css">
+  <style>
+    /* ── Bilduppladdning i formulär ─────────────────────────────── */
+    .bild-sektion {
+      margin-top: 1rem;
+      border-top: 1px solid var(--linje-ljus);
+      padding-top: 0.85rem;
+    }
+    .bild-sektion-rubrik {
+      font-size: 0.85rem;
+      color: var(--text-ljus);
+      font-style: italic;
+      margin-bottom: 0.55rem;
+    }
+    .bild-valj-rad {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .bild-valj-knapp {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.88rem;
+      background: var(--papper-mork);
+      border: 1px solid var(--linje);
+      color: var(--brun);
+      padding: 0.3rem 0.75rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .bild-valj-knapp:hover { background: var(--papper); }
+    .bild-valj-knapp:disabled { opacity: 0.45; cursor: default; }
+    .bild-begransning {
+      font-size: 0.78rem;
+      color: var(--text-ljus);
+      font-style: italic;
+    }
+    #bild-forhandsvisning {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+    .bild-preview-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      width: 130px;
+    }
+    .bild-preview-wrap {
+      position: relative;
+    }
+    .bild-preview-wrap img {
+      width: 130px;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid var(--linje);
+      display: block;
+    }
+    .bild-ta-bort {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .bild-ta-bort:hover { background: rgba(0,0,0,0.8); }
+    .bild-caption-input {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.8rem;
+      background: var(--papper);
+      border: 1px solid var(--linje);
+      color: var(--text);
+      border-radius: 3px;
+      padding: 0.2rem 0.35rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    /* ── Bilder i inlägg ──────────────────────────────────────────── */
+    .inlagg-bilder {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+    .inlagg-bild-item {
+      margin: 0;
+    }
+    .inlagg-bild-item img {
+      width: 160px;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid var(--linje);
+      cursor: pointer;
+      display: block;
+      transition: opacity 0.15s;
+    }
+    .inlagg-bild-item img:hover { opacity: 0.85; }
+    .inlagg-bild-item figcaption {
+      font-size: 0.76rem;
+      color: var(--text-ljus);
+      margin-top: 0.2rem;
+      font-style: italic;
+      max-width: 160px;
+    }
+    /* ── Lightbox ─────────────────────────────────────────────────── */
+    .gastbok-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    .gastbok-lightbox.aktiv { display: flex; }
+    .gastbok-lightbox img {
+      max-width: min(90vw, 900px);
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 3px;
+    }
+    .gastbok-lightbox-text {
+      color: #e0d5c5;
+      margin-top: 0.6rem;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+    .gastbok-lightbox-stang {
+      position: fixed;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -14,10 +169,17 @@
         <% if (lang === 'en') { %>Letters and stories from those who sailed to America<% } else { %>Berättelser och brev från dem som reste till Amerika<% } %>
       </p>
       <nav>
-        <a href="/?lang=<%= lang %>"><%= lang === 'en' ? 'All letters' : 'Alla brev' %></a>
+        <% if (autentiserad) { %>
+          <a href="/?lang=<%= lang %>"><%= lang === 'en' ? 'All letters' : 'Alla brev' %></a>
+        <% } %>
+        <% if (autentiserad) { %><a href="/slakt?lang=<%= lang %>"><%= lang === 'en' ? 'Family tree' : 'Släktträd' %></a><% } %>
         <a href="/gastbok?lang=<%= lang %>" class="aktiv-nav"><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %></a>
-        <a href="/om?lang=<%= lang %>"><%= lang === 'en' ? 'About' : 'Om' %></a>
-        <a href="/logout"><%= lang === 'en' ? 'Log out' : 'Logga ut' %></a>
+        <% if (autentiserad) { %>
+          <a href="/om?lang=<%= lang %>"><%= lang === 'en' ? 'About' : 'Om' %></a>
+          <a href="/logout"><%= lang === 'en' ? 'Log out' : 'Logga ut' %></a>
+        <% } else { %>
+          <a href="/login?lang=<%= lang %>"><%= lang === 'en' ? 'Log in' : 'Logga in' %></a>
+        <% } %>
         <div class="lang-vaxlare">
           <span class="lang-label">Language</span>
           <a href="/gastbok?lang=sv" class="lang-knapp<%= lang === 'sv' ? ' aktiv' : '' %>">🇸🇪 SV</a>
@@ -30,71 +192,130 @@
 
   <main>
     <div class="gastbok-wrap">
-      <h2 class="gastbok-rubrik"><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %></h2>
-      <p class="gastbok-intro">
-        <% if (lang === 'en') { %>
-          Have you found a relative among these letters? Do you have a memory to share? Write a few words here.
-        <% } else { %>
-          Känner du igen en släkting i breven? Har du ett minne att dela med dig av? Skriv några rader här.
-        <% } %>
-      </p>
 
-      <!-- Form -->
-      <div class="gastbok-formular">
-        <h3><%= lang === 'en' ? 'Leave a message' : 'Lämna ett inlägg' %></h3>
-
-        <% if (ok) { %>
-          <p class="gastbok-ok"><%= lang === 'en' ? 'Thank you for your message!' : 'Tack för ditt inlägg!' %></p>
-        <% } %>
-        <% if (fel) { %>
-          <p class="gastbok-fel"><%= fel %></p>
-        <% } %>
-
-        <form method="POST" action="/gastbok?lang=<%= lang %>">
-          <div class="form-rad">
-            <label for="namn"><%= lang === 'en' ? 'Name' : 'Namn' %> <span class="obligatorisk">*</span></label>
-            <input type="text" id="namn" name="namn" maxlength="100" required>
-          </div>
-          <div class="form-rad">
-            <label for="epost"><%= lang === 'en' ? 'Email (optional)' : 'E-post (valfritt)' %></label>
-            <input type="email" id="epost" name="epost" maxlength="200">
-          </div>
-          <div class="form-rad">
-            <label for="meddelande">
-              <%= lang === 'en' ? 'Message' : 'Meddelande' %> <span class="obligatorisk">*</span>
-              <span class="tecken-rakn" id="rakn">0/400</span>
-            </label>
-            <textarea id="meddelande" name="meddelande" maxlength="400" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="skicka-knapp">
-            <%= lang === 'en' ? 'Send' : 'Skicka' %>
-          </button>
-        </form>
+      <div class="gastbok-huvud">
+        <h2 class="gastbok-rubrik"><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %></h2>
+        <p class="gastbok-intro">
+          <% if (lang === 'en') { %>
+            Have you found a relative among these letters? Do you have a memory to share?
+          <% } else { %>
+            Känner du igen en släkting i breven? Har du ett minne att dela med dig av?
+          <% } %>
+        </p>
       </div>
 
-      <!-- Entries -->
-      <div class="gastbok-inlagg-lista">
-        <h3><%= lang === 'en' ? 'Messages' : 'Inlägg' %> (<%= inlagg.length %>)</h3>
+      <!-- ── Inlägg ── -->
+      <% if (inlagg.length === 0) { %>
+        <p class="gastbok-tom"><%= lang === 'en' ? 'No messages yet. Be the first!' : 'Inga inlägg ännu. Var den första!' %></p>
+      <% } else { %>
+        <p class="gastbok-antal">
+          <%= inlagg.length %> <%= lang === 'en' ? (inlagg.length === 1 ? 'message' : 'messages') : 'inlägg' %>
+        </p>
+        <div class="gastbok-inlagg-lista">
+          <% inlagg.forEach(e => { %>
+            <article class="gastbok-inlagg" data-meddelande="<%= e.meddelande.replace(/"/g, '&quot;').replace(/\n/g, ' ') %>">
+              <div class="inlagg-meddelande"><%- obfusceraMejl(e.meddelande.replace(/\n/g, '<br>')) %></div>
+              <div class="inlagg-oversattning" hidden></div>
 
-        <% if (inlagg.length === 0) { %>
-          <p class="gastbok-tom"><%= lang === 'en' ? 'No messages yet. Be the first!' : 'Inga inlägg ännu. Var den första!' %></p>
-        <% } %>
+              <% if (e.bilder && e.bilder.length > 0) { %>
+                <div class="inlagg-bilder">
+                  <% e.bilder.forEach(b => { %>
+                    <figure class="inlagg-bild-item">
+                      <img
+                        src="<%= b.url %>"
+                        alt="<%= b.bildtext || '' %>"
+                        loading="lazy"
+                        data-bildtext="<%= b.bildtext || '' %>"
+                        class="lightbox-bild"
+                      >
+                      <% if (b.bildtext) { %><figcaption><%= b.bildtext %></figcaption><% } %>
+                    </figure>
+                  <% }) %>
+                </div>
+              <% } %>
 
-        <% inlagg.forEach(e => { %>
-          <article class="gastbok-inlagg">
-            <div class="inlagg-header">
-              <span class="inlagg-namn"><%= e.namn %></span>
-              <span class="inlagg-datum">
-                <%= new Date(e.datum).toLocaleDateString(lang === 'en' ? 'en-SE' : 'sv-SE', { year: 'numeric', month: 'long', day: 'numeric' }) %>
-              </span>
+              <div class="inlagg-meta">
+                <span class="inlagg-namn"><%= e.namn %></span>
+                <% if (e.epost) { %><span class="inlagg-epost">&#9993; <%- obfusceraMejl(e.epost) %></span><% } %>
+                <span class="inlagg-datum">
+                  <%= new Date(e.datum).toLocaleDateString(lang === 'en' ? 'en-SE' : 'sv-SE', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+                </span>
+              </div>
+              <button class="oversatt-knapp" hidden
+                data-text="<%= e.meddelande.replace(/"/g, '&quot;') %>"
+                data-lang="<%= lang %>">
+                🌐 <%= lang === 'en' ? 'Translate' : 'Översätt' %>
+              </button>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <!-- ── Formulär ── -->
+      <div class="gastbok-skriv-wrap">
+        <% if (autentiserad) { %>
+          <details class="gastbok-skriv" id="gastbok-skriv">
+            <summary class="gastbok-skriv-knapp">
+              <span>&#9993; <%= lang === 'en' ? 'Leave a message' : 'Lämna ett inlägg' %></span>
+              <span class="gastbok-skriv-pil" aria-hidden="true"></span>
+            </summary>
+            <div class="gastbok-formular">
+              <% if (ok) { %>
+                <p class="gastbok-ok"><%= lang === 'en' ? 'Thank you for your message!' : 'Tack för ditt inlägg!' %></p>
+              <% } %>
+              <% if (fel) { %>
+                <p class="gastbok-fel"><%= fel %></p>
+              <% } %>
+              <form method="POST" action="/gastbok?lang=<%= lang %>" enctype="multipart/form-data">
+                <div class="form-rad">
+                  <label for="namn"><%= lang === 'en' ? 'Name' : 'Namn' %> <span class="obligatorisk">*</span></label>
+                  <input type="text" id="namn" name="namn" maxlength="100" required>
+                </div>
+                <div class="form-rad">
+                  <label for="epost"><%= lang === 'en' ? 'Email (optional)' : 'E-post (valfritt)' %></label>
+                  <input type="email" id="epost" name="epost" maxlength="200">
+                </div>
+                <div class="form-rad">
+                  <label for="meddelande">
+                    <%= lang === 'en' ? 'Message' : 'Meddelande' %> <span class="obligatorisk">*</span>
+                    <span class="tecken-rakn" id="rakn">0/400</span>
+                  </label>
+                  <textarea id="meddelande" name="meddelande" maxlength="400" rows="4" required></textarea>
+                </div>
+
+                <!-- ── Bilder ── -->
+                <div class="bild-sektion">
+                  <div class="bild-sektion-rubrik">
+                    <%= lang === 'en' ? 'Images (optional)' : 'Bilder (valfritt)' %>
+                  </div>
+                  <div class="bild-valj-rad">
+                    <button type="button" class="bild-valj-knapp" id="bild-valj-knapp">
+                      📷 <%= lang === 'en' ? 'Add images' : 'Lägg till bilder' %>
+                    </button>
+                    <span class="bild-begransning" id="bild-begransning">
+                      <%= lang === 'en' ? 'Max 5 images, max 2 MB each' : 'Max 5 bilder, max 2 MB/bild' %>
+                    </span>
+                  </div>
+                  <input type="file" id="bild-input" name="bilder" multiple
+                    accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+                  <div id="bild-forhandsvisning"></div>
+                </div>
+
+                <button type="submit" class="skicka-knapp">
+                  <%= lang === 'en' ? 'Send' : 'Skicka' %>
+                </button>
+              </form>
             </div>
-            <% if (e.epost) { %>
-              <div class="inlagg-epost">&#9993; <%- obfusceraMejl(e.epost) %></div>
-            <% } %>
-            <div class="inlagg-text"><%- obfusceraMejl(e.meddelande.replace(/\n/g, '<br>')) %></div>
-          </article>
-        <% }) %>
+          </details>
+        <% } else { %>
+          <p class="gastbok-logga-in">
+            <a href="/login?lang=<%= lang %>">
+              <%= lang === 'en' ? 'Log in to leave a message' : 'Logga in för att lämna ett inlägg' %>
+            </a>
+          </p>
+        <% } %>
       </div>
+
     </div>
   </main>
 
@@ -102,10 +323,197 @@
     &copy; Amerikabreven &mdash; <%= lang === 'en' ? 'an archive of memories and longing' : 'ett arkiv över minnen och längtan' %>
   </footer>
 
+  <!-- Lightbox -->
+  <div id="gastbok-lightbox" class="gastbok-lightbox" role="dialog" aria-modal="true">
+    <button class="gastbok-lightbox-stang" id="lightbox-stang" aria-label="<%= lang === 'en' ? 'Close' : 'Stäng' %>">&times;</button>
+    <img id="lightbox-bild" src="" alt="">
+    <p class="gastbok-lightbox-text" id="lightbox-text"></p>
+  </div>
+
   <script>
+    const uiLang = '<%= lang %>';
+
+    // ── Öppna formulär vid lyckad skickning ──────────────────────
+    <% if (ok) { %>
+    const detaljer = document.getElementById('gastbok-skriv');
+    if (detaljer) detaljer.open = true;
+    <% } %>
+
+    // ── Teckenräknare ─────────────────────────────────────────────
     const ta = document.getElementById('meddelande');
     const rakn = document.getElementById('rakn');
-    ta.addEventListener('input', () => { rakn.textContent = ta.value.length + '/400'; });
+    if (ta && rakn) {
+      ta.addEventListener('input', () => { rakn.textContent = ta.value.length + '/400'; });
+    }
+
+    // ── Bilduppladdning ───────────────────────────────────────────
+    const MAX_BILDER = 5;
+    const MAX_STORLEK = 2 * 1024 * 1024;
+    let valdaBilder = [];
+
+    const bildInput = document.getElementById('bild-input');
+    const bildKnapp = document.getElementById('bild-valj-knapp');
+    const forhandsvisning = document.getElementById('bild-forhandsvisning');
+    const begransning = document.getElementById('bild-begransning');
+
+    if (bildKnapp) {
+      bildKnapp.addEventListener('click', () => bildInput.click());
+
+      bildInput.addEventListener('change', () => {
+        const filer = Array.from(bildInput.files);
+        for (const f of filer) {
+          if (valdaBilder.length >= MAX_BILDER) {
+            alert(uiLang === 'en'
+              ? `Maximum ${MAX_BILDER} images allowed.`
+              : `Max ${MAX_BILDER} bilder tillåts.`);
+            break;
+          }
+          if (!f.type.startsWith('image/')) continue;
+          if (f.size > MAX_STORLEK) {
+            alert(uiLang === 'en'
+              ? `"${f.name}" exceeds the 2 MB size limit.`
+              : `"${f.name}" överstiger storleksgränsen på 2 MB.`);
+            continue;
+          }
+          valdaBilder.push(f);
+        }
+        bildInput.value = '';
+        synkFilInput();
+        renderaForhandsvisning();
+      });
+    }
+
+    function synkFilInput() {
+      if (!bildInput) return;
+      const dt = new DataTransfer();
+      valdaBilder.forEach(f => dt.items.add(f));
+      bildInput.files = dt.files;
+      if (bildKnapp) bildKnapp.disabled = valdaBilder.length >= MAX_BILDER;
+      if (begransning) {
+        const kvar = MAX_BILDER - valdaBilder.length;
+        begransning.textContent = valdaBilder.length === 0
+          ? (uiLang === 'en' ? 'Max 5 images, max 2 MB each' : 'Max 5 bilder, max 2 MB/bild')
+          : (uiLang === 'en'
+              ? `${valdaBilder.length} of ${MAX_BILDER} selected — ${kvar} remaining`
+              : `${valdaBilder.length} av ${MAX_BILDER} valda — ${kvar} kvar`);
+      }
+    }
+
+    function renderaForhandsvisning() {
+      if (!forhandsvisning) return;
+      forhandsvisning.innerHTML = '';
+      valdaBilder.forEach((f, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const item = document.createElement('div');
+          item.className = 'bild-preview-item';
+
+          const wrap = document.createElement('div');
+          wrap.className = 'bild-preview-wrap';
+
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.alt = '';
+
+          const ta = document.createElement('button');
+          ta.type = 'button';
+          ta.className = 'bild-ta-bort';
+          ta.textContent = '×';
+          ta.setAttribute('aria-label', uiLang === 'en' ? 'Remove image' : 'Ta bort bild');
+          ta.addEventListener('click', () => {
+            valdaBilder.splice(idx, 1);
+            synkFilInput();
+            renderaForhandsvisning();
+          });
+
+          wrap.appendChild(img);
+          wrap.appendChild(ta);
+
+          const cap = document.createElement('input');
+          cap.type = 'text';
+          cap.name = 'bildtexter';
+          cap.maxLength = 200;
+          cap.className = 'bild-caption-input';
+          cap.placeholder = uiLang === 'en' ? 'Caption (optional)' : 'Bildtext (valfritt)';
+
+          item.appendChild(wrap);
+          item.appendChild(cap);
+          forhandsvisning.appendChild(item);
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    // ── Språkdetektering och översättning ─────────────────────────
+    function detectLang(text) {
+      return /[åäöÅÄÖ]/.test(text) ? 'sv' : 'en';
+    }
+
+    document.querySelectorAll('.gastbok-inlagg').forEach(article => {
+      const text = article.dataset.meddelande || '';
+      if (detectLang(text) !== uiLang) {
+        article.querySelector('.oversatt-knapp').hidden = false;
+      }
+    });
+
+    document.querySelectorAll('.oversatt-knapp').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.text;
+        const to = btn.dataset.lang;
+        const from = to === 'en' ? 'sv' : 'en';
+        const originalLabel = btn.textContent.trim();
+        btn.disabled = true;
+        btn.textContent = to === 'en' ? 'Translating…' : 'Översätter…';
+        try {
+          const r = await fetch(
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`
+          );
+          const d = await r.json();
+          const oversatt = d.responseData && d.responseData.translatedText;
+          if (!oversatt) throw new Error();
+          const div = btn.closest('article').querySelector('.inlagg-oversattning');
+          div.textContent = oversatt;
+          div.hidden = false;
+          btn.disabled = false;
+          btn.textContent = to === 'en' ? 'Hide translation' : 'Dölj översättning';
+          btn.addEventListener('click', () => {
+            div.hidden = !div.hidden;
+            btn.textContent = div.hidden
+              ? (to === 'en' ? 'Show translation' : 'Visa översättning')
+              : (to === 'en' ? 'Hide translation' : 'Dölj översättning');
+          });
+        } catch {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
+        }
+      }, { once: true });
+    });
+
+    // ── Lightbox ──────────────────────────────────────────────────
+    const lightbox = document.getElementById('gastbok-lightbox');
+    const lightboxBild = document.getElementById('lightbox-bild');
+    const lightboxText = document.getElementById('lightbox-text');
+    const lightboxStang = document.getElementById('lightbox-stang');
+
+    document.querySelectorAll('.lightbox-bild').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxBild.src = img.src;
+        lightboxBild.alt = img.alt;
+        lightboxText.textContent = img.dataset.bildtext || '';
+        lightbox.classList.add('aktiv');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function stangLightbox() {
+      lightbox.classList.remove('aktiv');
+      document.body.style.overflow = '';
+      lightboxBild.src = '';
+    }
+
+    if (lightboxStang) lightboxStang.addEventListener('click', stangLightbox);
+    if (lightbox) lightbox.addEventListener('click', e => { if (e.target === lightbox) stangLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') stangLightbox(); });
   </script>
 </body>
 </html>

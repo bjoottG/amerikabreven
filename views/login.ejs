@@ -1,27 +1,35 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="<%= lang %>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amerikabreven – Inloggning</title>
+  <title>Amerikabreven – <%= lang === 'en' ? 'Login' : 'Inloggning' %></title>
   <link rel="stylesheet" href="/css/stil.css">
 </head>
 <body>
   <div class="login-omslag">
     <div class="login-kort">
+      <div class="kort-lang">
+        <a href="/login?lang=sv" class="kort-lang-knapp <%= lang === 'sv' ? 'aktiv' : '' %>">
+          <span class="kort-lang-flagga">🇸🇪</span> Svenska
+        </a>
+        <span class="kort-lang-sep">|</span>
+        <a href="/login?lang=en" class="kort-lang-knapp <%= lang === 'en' ? 'aktiv' : '' %>">
+          <span class="kort-lang-flagga">🇬🇧</span> English
+        </a>
+      </div>
       <h1 class="login-titel">Amerikabreven</h1>
       <p class="login-underrubrik">Berättelser och brev från dem som reste till Amerika</p>
-
       <% if (fel) { %>
         <div class="felmeddelande"><%= fel %></div>
       <% } %>
-
       <form method="POST" action="/login">
+        <input type="hidden" name="lang" value="<%= lang %>">
         <div>
-          <label for="losenord">Lösenord</label>
-          <input type="password" id="losenord" name="losenord" placeholder="Ange lösenord" autofocus>
+          <label for="losenord"><%= lang === 'en' ? 'Password' : 'Lösenord' %></label>
+          <input type="password" id="losenord" name="losenord" placeholder="<%= lang === 'en' ? 'Enter password' : 'Ange lösenord' %>" autofocus>
         </div>
-        <button type="submit" class="login-knapp">Öppna brevsamlingen</button>
+        <button type="submit" class="login-knapp"><%= lang === 'en' ? 'Log in' : 'Logga in' %></button>
       </form>
     </div>
   </div>

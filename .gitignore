@@ -1,3 +1,7 @@
 node_modules/
 .env
 .vercel
+
+# Släktträdsdata med levande personer – får aldrig hamna i det publika repot
+data/slakttrad/slaktrad*.xlsx
+data/slakttrad/topola_full.json

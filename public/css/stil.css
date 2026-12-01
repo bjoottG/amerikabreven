@@ -653,7 +653,7 @@ figcaption {
 }
 
 /* ============================================================
-   INLOGGNING
+   INLOGGNING & VILLKOR
 ============================================================ */
 
 .login-omslag {
@@ -742,6 +742,159 @@ figcaption {
   font-size: 0.95rem;
   text-align: center;
   margin-bottom: 1rem;
+}
+
+/* Language toggle inside cards (login & villkor) */
+.kort-lang {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.8rem;
+}
+
+.kort-lang-knapp {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-ljus);
+  text-decoration: none;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.kort-lang-knapp:hover {
+  color: var(--brun);
+  border-color: var(--linje);
+  background: rgba(92,61,30,0.05);
+}
+
+.kort-lang-knapp.aktiv {
+  color: var(--brun);
+  border-color: var(--linje);
+  background: rgba(92,61,30,0.08);
+  font-weight: 600;
+}
+
+.kort-lang-flagga {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.kort-lang-sep {
+  color: var(--linje);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+/* Villkor-kort – wider than login-kort */
+.villkor-kort {
+  background-color: var(--papper);
+  border: 1px solid var(--linje);
+  border-top: 4px solid var(--brun);
+  padding: 2.5rem 2.5rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 4px 4px 22px rgba(0,0,0,0.15);
+}
+
+.villkor-rubrik {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--brun);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.villkor-underrubrik {
+  font-style: italic;
+  color: var(--text-ljus);
+  font-size: 0.92rem;
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.villkor-text {
+  border-top: 1px solid var(--linje-ljus);
+  padding-top: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.villkor-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--brun);
+  margin-bottom: 0.9rem;
+}
+
+.villkor-text ol {
+  padding-left: 1.4rem;
+  margin: 0;
+}
+
+.villkor-text li {
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 0.7rem;
+}
+
+.villkor-text li:last-child { margin-bottom: 0; }
+
+.villkor-kontakt {
+  font-size: 0.88rem;
+  color: var(--text-ljus);
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.villkor-checkbox-rad {
+  border-top: 1px solid var(--linje-ljus);
+  padding-top: 1.4rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.villkor-checkbox-rad input[type="checkbox"] {
+  margin-top: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  accent-color: var(--brun);
+  cursor: pointer;
+}
+
+.villkor-checkbox-rad label {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.villkor-knapp {
+  width: 100%;
+  background-color: var(--brun);
+  color: var(--papper);
+  border: none;
+  padding: 0.9rem 1rem;
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.villkor-knapp:hover { background-color: var(--brun-ljus); }
+
+@media (max-width: 640px) {
+  .villkor-kort { padding: 1.8rem 1.4rem; }
 }
 
 /* ============================================================
@@ -858,37 +1011,84 @@ footer {
   padding: 0 1rem;
 }
 
+.gastbok-huvud {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
 .gastbok-rubrik {
   font-family: 'Playfair Display', serif;
   font-size: 2rem;
   color: var(--brun);
-  margin-bottom: 0.6rem;
-  text-align: center;
+  margin-bottom: 0.5rem;
 }
 
 .gastbok-intro {
-  text-align: center;
   color: var(--text-ljus);
   font-style: italic;
-  margin-bottom: 2rem;
   font-size: 1.05rem;
+  margin: 0;
+}
+
+.gastbok-antal {
+  font-size: 0.88rem;
+  color: var(--text-ljus);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.2rem;
+}
+
+/* ── Formulär (fällbart) ── */
+
+.gastbok-skriv-wrap {
+  margin-top: 3rem;
+  border-top: 1px solid var(--linje-ljus);
+  padding-top: 1.5rem;
+}
+
+.gastbok-skriv {
+  border: 1px solid var(--linje);
+  border-radius: 3px;
+}
+
+.gastbok-skriv-knapp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.2rem;
+  cursor: pointer;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1rem;
+  color: var(--brun);
+  list-style: none;
+  user-select: none;
+  background: var(--papper);
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+
+.gastbok-skriv-knapp::-webkit-details-marker { display: none; }
+
+.gastbok-skriv-knapp:hover {
+  background: var(--papper-mork);
+}
+
+.gastbok-skriv-pil::before {
+  content: '▸';
+  font-size: 0.8rem;
+  color: var(--text-ljus);
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.gastbok-skriv[open] .gastbok-skriv-pil::before {
+  transform: rotate(90deg);
 }
 
 .gastbok-formular {
+  padding: 1.4rem 1.6rem 1.6rem;
+  border-top: 1px solid var(--linje-ljus);
   background: var(--papper);
-  border: 1px solid var(--linje);
-  padding: 1.6rem 2rem;
-  margin-bottom: 2.5rem;
-  box-shadow: 2px 4px 12px rgba(0,0,0,0.08);
-}
-
-.gastbok-formular h3 {
-  font-family: 'Playfair Display', serif;
-  color: var(--brun);
-  font-size: 1.25rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid var(--linje-ljus);
-  padding-bottom: 0.5rem;
 }
 
 .form-rad {
@@ -972,15 +1172,6 @@ footer {
   font-size: 0.95rem;
 }
 
-.gastbok-inlagg-lista h3 {
-  font-family: 'Playfair Display', serif;
-  color: var(--brun);
-  font-size: 1.25rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid var(--linje-ljus);
-  padding-bottom: 0.5rem;
-}
-
 .gastbok-tom {
   color: var(--text-ljus);
   font-style: italic;
@@ -989,26 +1180,38 @@ footer {
 }
 
 .gastbok-inlagg {
-  background: var(--papper);
-  border: 1px solid var(--linje);
-  padding: 1.2rem 1.4rem;
-  margin-bottom: 1rem;
-  box-shadow: 1px 2px 6px rgba(0,0,0,0.05);
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--linje-ljus);
 }
 
-.inlagg-header {
+.gastbok-inlagg:first-child {
+  border-top: 1px solid var(--linje-ljus);
+}
+
+.inlagg-meddelande {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+
+.inlagg-meta {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 0.5rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
-  gap: 0.4rem;
 }
 
 .inlagg-namn {
   font-weight: 600;
   color: var(--brun);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
+}
+
+.inlagg-namn::after {
+  content: ' —';
+  font-weight: 400;
+  color: var(--text-ljus);
 }
 
 .inlagg-datum {
@@ -1018,15 +1221,49 @@ footer {
 }
 
 .inlagg-epost {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-ljus);
-  margin-bottom: 0.5rem;
 }
 
-.inlagg-text {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--text);
+.inlagg-oversattning {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--brun-ljus);
+  font-size: 0.95rem;
+  color: var(--text-ljus);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.oversatt-knapp {
+  margin-top: 0.7rem;
+  background: none;
+  border: 1px solid var(--linje);
+  color: var(--text-ljus);
+  font-size: 0.82rem;
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.oversatt-knapp:hover {
+  background: var(--brun-ljus);
+  color: var(--papper);
+  border-color: var(--brun-ljus);
+}
+
+.gastbok-logga-in {
+  text-align: center;
+  margin: 1rem 0 2rem;
+  font-size: 0.95rem;
+  color: var(--text-ljus);
+}
+
+.gastbok-logga-in a {
+  color: var(--brun);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .aktiv-nav {

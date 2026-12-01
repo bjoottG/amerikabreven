@@ -15,6 +15,7 @@
       </p>
       <nav>
         <a href="/?lang=<%= lang %>" class="aktiv-nav"><%= lang === 'en' ? 'Letters' : 'Breven' %></a>
+        <% if (autentiserad) { %><a href="/slakt?lang=<%= lang %>"><%= lang === 'en' ? 'Family tree' : 'Släktträd' %></a><% } %>
         <a href="/gastbok?lang=<%= lang %>"><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %></a>
         <a href="/om?lang=<%= lang %>"><%= lang === 'en' ? 'About' : 'Om' %></a>
         <a href="/logout"><%= lang === 'en' ? 'Log out' : 'Logga ut' %></a>
@@ -35,16 +36,16 @@
         <div class="bakgrund-text">
           <p><strong>Välkommen att ta del av de brev som min mammas morbror, David Petree, skrev hem när han emigrerade från Sverige till Amerika på 1890-talet.</strong></p>
           <p>Davids föräldrar, som breven var ställda till, bodde på Göksholms slott vid Hjälmaren. Hans far arbetade där som inspektor med uppgift att driva slottets omfattande jordbruk och leda arbetslagen med torpare och övriga arbetare.</p>
-          <p>Fadern härstammade enligt hörsägen från en vallonättad släkt i Gåsborn, beläget i Värmlands Bergslag – ett område med djupa anor och som på den tiden var ett centrum för den svenska järnhanteringen. I släkten fanns en stark utlängtan och drivkraft; faderns bröder var företagsamma äventyrare som tidigt reste utomlands, först som guldletare i Australien och senare för att bryta diamanter i Sydafrika. Detta äventyrliga arv var sannolikt en stark inspirationskälla för David och hans bröder när de fattade beslutet att emigrera till USA.</p>
+          <p>Fadern härstammade från Gåsborn i Värmlands Bergslag – ett område med djupa anor som på den tiden var ett centrum för den svenska järnhanteringen. Enligt hörsägen var släkten av vallonskt ursprung. I släkten fanns en stark utlängtan och drivkraft; faderns bröder var företagsamma äventyrare som tidigt reste utomlands, först som guldletare i Australien och senare för att bryta diamanter i Sydafrika. Detta äventyrliga arv var sannolikt en stark inspirationskälla för David och hans bröder när de fattade beslutet att emigrera till USA.</p>
           <p>Breven ärvdes så småningom av min mamma Margit. När Emigrantinstitutet i Växjö senare sökte efter hemortskorrespondens från utvandrade svenskar, tog hon sig an det omfattande arbetet med att skriva av dem. Jag ärvde i min tur dessa utskrifter, och nu har det gått vidare till min son Björn som hjälper till att bearbeta och tillgängliggöra materialet.</p>
         </div>
         <div class="bakgrund-signatur">Rolf Otterberg, f. 1938</div>
       <% } else { %>
-        <h2 class="bakgrund-rubrik">Introduction by Rolf, great-nephew of the letter writer</h2>
+        <h2 class="bakgrund-rubrik">Introduction by Rolf, son of the letter writer's niece</h2>
         <div class="bakgrund-text">
           <p><strong>Welcome to read the letters that my mother's uncle, David Petree, wrote home when he emigrated from Sweden to America in the 1890s.</strong></p>
           <p>David's parents, to whom the letters were addressed, lived at Göksholm Castle by Lake Hjälmaren. His father worked there as an estate manager, responsible for running the castle's extensive farming operations and overseeing the teams of crofters and other workers.</p>
-          <p>The father was said to descend from a Walloon family in Gåsborn, located in the Bergslag region of Värmland – an area with deep historical roots that was at the time a centre of Swedish iron production. The family had a strong spirit of wanderlust and enterprise; the father's brothers were adventurous souls who left home early, first as gold prospectors in Australia and later to mine diamonds in South Africa. This adventurous heritage was undoubtedly a strong source of inspiration for David and his brothers when they made the decision to emigrate to the United States.</p>
+          <p>The father came from Gåsborn in Värmlands Bergslag – an area with deep historical roots that was at the time a centre of Swedish iron production. According to family tradition, the family was of Walloon origin. The family had a strong spirit of wanderlust and drive; the father's brothers were enterprising adventurers who left home early, first as gold prospectors in Australia and later to mine diamonds in South Africa. This adventurous heritage was undoubtedly a strong source of inspiration for David and his brothers when they made the decision to emigrate to the United States.</p>
           <p>The letters were eventually inherited by my mother Margit. When the Emigrant Institute in Växjö later sought correspondence from emigrated Swedes, she took on the extensive task of transcribing them. I in turn inherited these transcripts, and they have now passed on to my son Björn, who is helping to process and make the material accessible.</p>
         </div>
         <div class="bakgrund-signatur">Rolf Otterberg, b. 1938</div>
@@ -58,7 +59,7 @@
             <span class="brevkort-avsandare"><%= b.avsandare %></span>
             <span class="brevkort-datum"><%= b.datum %></span>
           </div>
-          <p class="brevkort-ort">&#9992; <%= b.ort %></p>
+          <p class="brevkort-ort">&#9993; <%= b.ort %></p>
           <h2><%= b.rubrik %></h2>
           <p class="ingress"><%= b.ingress %></p>
           <a href="/brev/<%= b.id %>?lang=<%= lang %>" class="las-mer">

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= lang === 'en' ? 'Family tree' : 'Släktträd' %> – Amerikabreven</title>
+  <link rel="stylesheet" href="/css/stil.css">
+  <style>
+    .slakt-sida { display: flex; flex-direction: column; height: 100vh; }
+    .slakt-sida header { flex-shrink: 0; }
+
+    .slakt-verktyg {
+      flex-shrink: 0;
+      background: var(--brun);
+      border-bottom: 2px solid var(--brun-ljus);
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .slakt-verktyg label { color: var(--papper-mork); font-size: 0.8rem; font-style: italic; }
+
+    .slakt-select {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.88rem;
+      background: var(--papper);
+      border: 1px solid var(--brun-ljus);
+      color: var(--text);
+      border-radius: 3px;
+      padding: 0.25rem 0.45rem;
+      cursor: pointer;
+    }
+
+    .slakt-knapp {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.85rem;
+      background: var(--papper-mork);
+      border: 1px solid var(--linje);
+      color: var(--brun);
+      border-radius: 3px;
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .slakt-knapp:hover { background: var(--papper); }
+    .slakt-separator { color: var(--linje); }
+
+    .slakt-kropp {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .slakt-panel {
+      width: 210px;
+      min-width: 160px;
+      max-width: 260px;
+      flex-shrink: 0;
+      background: var(--papper);
+      border-right: 2px solid var(--linje);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .panel-huvud {
+      padding: 0.5rem 0.6rem 0.3rem;
+      border-bottom: 1px solid var(--linje-ljus);
+      background: var(--papper-mork);
+    }
+    .panel-rubrik {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      color: var(--brun);
+      margin-bottom: 0.3rem;
+    }
+    #panel-sok {
+      width: 100%;
+      font-family: 'EB Garamond', serif;
+      font-size: 0.85rem;
+      background: var(--papper);
+      border: 1px solid var(--linje);
+      color: var(--text);
+      border-radius: 3px;
+      padding: 0.22rem 0.4rem;
+    }
+    #panel-sok:focus { outline: 2px solid var(--linje); }
+
+    .panel-antal {
+      font-size: 0.75rem;
+      color: var(--text-ljus);
+      font-style: italic;
+      padding: 0.18rem 0.6rem;
+      border-bottom: 1px solid var(--linje-ljus);
+      background: var(--papper-mork);
+    }
+
+    #person-lista {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    #person-lista li {
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--linje-ljus);
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.3;
+      transition: background 0.1s;
+    }
+    #person-lista li:hover { background: var(--papper-djup); }
+    #person-lista li.aktiv {
+      background: var(--brun);
+      color: var(--papper);
+      font-weight: 500;
+    }
+    #person-lista li.aktiv .person-ar { color: var(--papper-mork); }
+    .person-ar {
+      font-size: 0.75rem;
+      color: var(--text-ljus);
+      margin-left: 0.25rem;
+    }
+
+    .slakt-info-banner {
+      flex-shrink: 0;
+      background: #fdf3dc;
+      border-bottom: 2px solid #c9b48a;
+      padding: 0.55rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .slakt-info-banner .info-ikon { font-size: 1rem; flex-shrink: 0; }
+    .slakt-info-banner strong { color: var(--brun); }
+    .slakt-info-banner a {
+      color: var(--brun);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .slakt-info-banner a:hover { text-decoration: underline; }
+
+    .panel-resize {
+      width: 5px;
+      cursor: col-resize;
+      background: var(--linje-ljus);
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .panel-resize:hover { background: var(--linje); }
+
+    #slakt-container {
+      flex: 1;
+      overflow: auto;
+      background: var(--papper-mork);
+      position: relative;
+      min-height: 0;
+    }
+    #slakt-container svg { display: block; }
+
+    .slakt-laddas, .slakt-fel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+    .slakt-laddas { color: var(--text-ljus); }
+    .slakt-fel { color: var(--rodbrunt); padding: 2rem; text-align: center; }
+
+    @media (max-width: 600px) {
+      .slakt-panel { width: 140px; }
+      .slakt-verktyg { gap: 0.4rem; padding: 0.4rem 0.5rem; }
+    }
+  </style>
+</head>
+<body class="slakt-sida">
+  <header>
+    <div class="header-inner">
+      <h1><a href="/?lang=<%= lang %>" class="header-lank">Amerikabreven</a></h1>
+      <p class="undertitel">
+        <% if (lang === 'en') { %>Letters and stories from those who sailed to America<% } else { %>Berättelser och brev från dem som reste till Amerika<% } %>
+      </p>
+      <nav>
+        <% if (autentiserad) { %>
+          <a href="/?lang=<%= lang %>"><%= lang === 'en' ? 'All letters' : 'Alla brev' %></a>
+        <% } %>
+        <a href="/slakt?lang=<%= lang %>" class="aktiv-nav"><%= lang === 'en' ? 'Family tree' : 'Släktträd' %></a>
+        <a href="/gastbok?lang=<%= lang %>"><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %></a>
+        <% if (autentiserad) { %>
+          <a href="/om?lang=<%= lang %>"><%= lang === 'en' ? 'About' : 'Om' %></a>
+          <a href="/logout"><%= lang === 'en' ? 'Log out' : 'Logga ut' %></a>
+        <% } else { %>
+          <a href="/login?lang=<%= lang %>"><%= lang === 'en' ? 'Log in' : 'Logga in' %></a>
+        <% } %>
+        <div class="lang-vaxlare">
+          <span class="lang-label">Language</span>
+          <a href="/slakt?lang=sv" class="lang-knapp<%= lang === 'sv' ? ' aktiv' : '' %>">🇸🇪 SV</a>
+          <span class="lang-sep">|</span>
+          <a href="/slakt?lang=en" class="lang-knapp<%= lang === 'en' ? ' aktiv' : '' %>">🇬🇧 EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="slakt-verktyg">
+    <label for="diagram-typ"><%= lang === 'en' ? 'Chart:' : 'Diagram:' %></label>
+    <select id="diagram-typ" class="slakt-select">
+      <option value="Descendants"><%= lang === 'en' ? 'Descendants' : 'Efterkommande' %></option>
+      <option value="Hourglass"><%= lang === 'en' ? 'Hourglass' : 'Timglas' %></option>
+      <option value="Ancestors"><%= lang === 'en' ? 'Ancestors' : 'Förfäder' %></option>
+    </select>
+    <span class="slakt-separator">|</span>
+    <button id="riktning-knapp" class="slakt-knapp"><%= lang === 'en' ? '↔ Direction' : '↔ Riktning' %></button>
+    <span class="slakt-separator">|</span>
+    <button id="ladda-ner" class="slakt-knapp">⬇ SVG</button>
+    <a href="/api/slakt/export.xlsx" class="slakt-knapp">⬇ Excel</a>
+  </div>
+
+  <div class="slakt-info-banner">
+    <span class="info-ikon">✉</span>
+    <% if (lang === 'en') { %>
+      Know something to add or correct? Contact <strong>Björn Otterberg</strong>: <a href="mailto:bjorn.otterberg@gmail.com">bjorn.otterberg@gmail.com</a>
+    <% } else { %>
+      Uppgifter att tillföra eller korrigera? Kontakta <strong>Björn Otterberg</strong>: <a href="mailto:bjorn.otterberg@gmail.com">bjorn.otterberg@gmail.com</a>
+    <% } %>
+  </div>
+
+  <div class="slakt-kropp">
+    <div class="slakt-panel" id="slakt-panel">
+      <div class="panel-huvud">
+        <div class="panel-rubrik"><%= lang === 'en' ? 'All persons' : 'Alla personer' %></div>
+        <input id="panel-sok" type="text" placeholder="<%= lang === 'en' ? 'Filter…' : 'Filtrera…' %>" autocomplete="off">
+      </div>
+      <div class="panel-antal" id="panel-antal"></div>
+      <ul id="person-lista" role="listbox"></ul>
+    </div>
+    <div class="panel-resize" id="panel-resize"></div>
+
+    <div id="slakt-container">
+      <div class="slakt-laddas"><%= lang === 'en' ? 'Loading tree…' : 'Laddar trädet…' %></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as topola from 'https://esm.sh/topola@3.10.3';
+
+    const lang = '<%= lang %>';
+    const t = {
+      avPers:   lang === 'en' ? 'of'       : 'av',
+      persons:  lang === 'en' ? 'persons'  : 'personer',
+      ritFel:   lang === 'en' ? 'Rendering error: ' : 'Fel vid ritning: ',
+      laddFel:  lang === 'en' ? 'Could not load tree: ' : 'Kunde inte ladda trädet: ',
+      hamtFel:  lang === 'en' ? 'Could not fetch tree data.' : 'Kunde inte hämta trädet.',
+    };
+
+    let fullData = null;
+    let diagramData = null;
+    let aktivChart = null;
+    let aktivPersonId = '<%= startPerson %>';
+    let aktivTyp = 'Descendants';
+    let horisontell = true;
+    let allPersoner = [];
+
+    function filteraEttlingar(fullData, rotId) {
+      const indiMap = new Map(fullData.indis.map(p => [p.id, p]));
+      const famMap  = new Map(fullData.fams.map(f => [f.id, f]));
+      const inkIndis = new Set([rotId]);
+      const inkFams  = new Set();
+      const ko = [rotId];
+      while (ko.length) {
+        const pid = ko.shift();
+        const person = indiMap.get(pid);
+        if (!person) continue;
+        for (const famId of (person.fams || [])) {
+          if (inkFams.has(famId)) continue;
+          const fam = famMap.get(famId);
+          if (!fam) continue;
+          inkFams.add(famId);
+          const partner = fam.husb === pid ? fam.wife : fam.husb;
+          if (partner) inkIndis.add(partner);
+          for (const childId of (fam.children || [])) {
+            if (!inkIndis.has(childId)) { inkIndis.add(childId); ko.push(childId); }
+          }
+        }
+      }
+      return {
+        indis: fullData.indis.filter(p => inkIndis.has(p.id)),
+        fams:  fullData.fams.filter(f => inkFams.has(f.id))
+      };
+    }
+
+    async function laddaData() {
+      const r = await fetch('/api/slakt/topola.json');
+      if (!r.ok) throw new Error(t.hamtFel);
+      fullData = await r.json();
+      diagramData = filteraEttlingar(fullData, aktivPersonId);
+      allPersoner = (diagramData.indis || [])
+        .filter(p => p.firstName)
+        .map(p => ({
+          id: p.id,
+          namn: [p.firstName, p.lastName].filter(Boolean).join(' '),
+          ar: p.birth?.date?.year || null
+        }))
+        .sort((a, b) => a.namn.localeCompare(b.namn, lang === 'en' ? 'en' : 'sv'));
+    }
+
+    function byggPersonLista(filtrat) {
+      const lista = document.getElementById('person-lista');
+      const antal = document.getElementById('panel-antal');
+      lista.innerHTML = '';
+      antal.textContent = filtrat.length + ' ' + t.avPers + ' ' + allPersoner.length + ' ' + t.persons;
+
+      filtrat.forEach(p => {
+        const li = document.createElement('li');
+        li.dataset.id = p.id;
+        li.role = 'option';
+        if (p.id === aktivPersonId) li.classList.add('aktiv');
+
+        const namnSpan = document.createElement('span');
+        namnSpan.textContent = p.namn;
+        li.appendChild(namnSpan);
+
+        if (p.ar) {
+          const arSpan = document.createElement('span');
+          arSpan.className = 'person-ar';
+          arSpan.textContent = p.ar;
+          li.appendChild(arSpan);
+        }
+
+        li.addEventListener('click', () => valjPerson(p));
+        lista.appendChild(li);
+      });
+
+      const aktiv = lista.querySelector('li.aktiv');
+      if (aktiv) aktiv.scrollIntoView({ block: 'nearest' });
+    }
+
+    function uppdateraPanelMarkering() {
+      document.querySelectorAll('#person-lista li').forEach(li => {
+        li.classList.toggle('aktiv', li.dataset.id === aktivPersonId);
+      });
+      const aktiv = document.querySelector('#person-lista li.aktiv');
+      if (aktiv) aktiv.scrollIntoView({ block: 'nearest' });
+    }
+
+    document.getElementById('panel-sok').addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtrat = q ? allPersoner.filter(p => p.namn.toLowerCase().includes(q)) : allPersoner;
+      byggPersonLista(filtrat);
+    });
+
+    function rensaBehallare() {
+      const c = document.getElementById('slakt-container');
+      c.innerHTML = '';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.id = 'slakt-svg';
+      c.appendChild(svg);
+      return '#slakt-svg';
+    }
+
+    const CHART_KLASSER = {
+      Hourglass:   () => topola.HourglassChart,
+      Ancestors:   () => topola.AncestorChart,
+      Descendants: () => topola.DescendantChart
+    };
+
+    function ritaDiagram() {
+      const svgSel = rensaBehallare();
+      try {
+        const chartType = (CHART_KLASSER[aktivTyp] || CHART_KLASSER.Descendants)();
+        aktivChart = topola.createChart({
+          json: diagramData,
+          chartType,
+          renderer: topola.DetailedRenderer,
+          svgSelector: svgSel,
+          startIndi: aktivPersonId,
+          horizontal: horisontell,
+          animate: false,
+          indiUrl: '#${id}'
+        });
+        aktivChart.render();
+        stilsattSvg();
+      } catch (err) {
+        document.getElementById('slakt-container').innerHTML =
+          `<div class="slakt-fel">${t.ritFel}${err.message}</div>`;
+      }
+    }
+
+    function stilsattSvg() {
+      const svg = document.querySelector('#slakt-container svg');
+      if (!svg) return;
+      svg.querySelectorAll('.name').forEach(el => {
+        el.style.fill = '#5c3d1e';
+        el.style.fontFamily = "'Playfair Display', serif";
+      });
+      svg.querySelectorAll('.details').forEach(el => {
+        el.style.fill = '#6b4c2a';
+        el.style.fontFamily = "'EB Garamond', serif";
+      });
+      svg.querySelectorAll('rect.background').forEach(el => {
+        el.style.fill = '#f5f0e8';
+        el.style.stroke = '#c9b48a';
+      });
+    }
+
+    function valjPerson(p) {
+      aktivPersonId = p.id;
+      diagramData = filteraEttlingar(fullData, p.id);
+      uppdateraPanelMarkering();
+      ritaDiagram();
+    }
+
+    document.getElementById('diagram-typ').addEventListener('change', e => {
+      aktivTyp = e.target.value;
+      ritaDiagram();
+    });
+
+    document.getElementById('riktning-knapp').addEventListener('click', () => {
+      horisontell = !horisontell;
+      ritaDiagram();
+    });
+
+    document.getElementById('ladda-ner').addEventListener('click', () => {
+      const svg = document.querySelector('#slakt-container svg');
+      if (!svg) return;
+      const klon = svg.cloneNode(true);
+      klon.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      klon.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+      const svgText = '<?xml version="1.0" encoding="UTF-8"?>\n' + klon.outerHTML;
+      const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'slaktrad.svg';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    const resizeHandle = document.getElementById('panel-resize');
+    const panel = document.getElementById('slakt-panel');
+    let resizing = false, startX = 0, startW = 0;
+
+    resizeHandle.addEventListener('mousedown', e => {
+      resizing = true;
+      startX = e.clientX;
+      startW = panel.offsetWidth;
+      document.body.style.userSelect = 'none';
+    });
+    document.addEventListener('mousemove', e => {
+      if (!resizing) return;
+      const ny = Math.max(130, Math.min(400, startW + e.clientX - startX));
+      panel.style.width = ny + 'px';
+    });
+    document.addEventListener('mouseup', () => {
+      resizing = false;
+      document.body.style.userSelect = '';
+    });
+
+    try {
+      await laddaData();
+      byggPersonLista(allPersoner);
+      ritaDiagram();
+    } catch (err) {
+      document.getElementById('slakt-container').innerHTML =
+        `<div class="slakt-fel">${t.laddFel}${err.message}</div>`;
+    }
+  </script>
+</body>
+</html>

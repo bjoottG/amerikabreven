@@ -1,0 +1,2398 @@
+{
+  "indis": [
+    {
+      "id": "P001",
+      "firstName": "Per Gösta",
+      "fams": [
+        "R003"
+      ],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1832
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1907
+        }
+      },
+      "notes": [
+        "Generation: IV",
+        "Stamfar för Petree-grenen. Vid namnet står 'Göksholm'.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P002",
+      "firstName": "Mathilda",
+      "fams": [
+        "R003"
+      ],
+      "lastName": "Petree",
+      "maidenName": "Sandberg",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1839
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1930
+        }
+      },
+      "notes": [
+        "Generation: IV",
+        "Gift med Per Gösta Petree.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P003",
+      "firstName": "Wiktor",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1865
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1866
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Dog som spädbarn.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P004",
+      "firstName": "David",
+      "fams": [
+        "R007"
+      ],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1868
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1918
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Vid namnet står 'Brev fr. mormor'.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P005",
+      "firstName": "Lucy",
+      "fams": [
+        "R007"
+      ],
+      "lastName": "Petree",
+      "sex": "F",
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: V",
+        "Gift med David Petree. På bilden beskriven som 'rysk-indianska'.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P006",
+      "firstName": "Natanel",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1870
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1878
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Dog samma år som han föddes.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P007",
+      "firstName": "Philemon",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1872
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: V",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P008",
+      "firstName": "Joseph",
+      "fams": [
+        "R008"
+      ],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1873
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1953
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Vid namnet står 'Seattle'. Utvandrade till USA.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P009",
+      "firstName": "Catherine",
+      "fams": [
+        "R008"
+      ],
+      "lastName": "Petree",
+      "maidenName": "Dennis",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1892
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: V",
+        "Gift med Joseph Petree.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P010",
+      "firstName": "Teofil",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1875
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1875
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P011",
+      "firstName": "Nannie",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1876
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1950
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Märkt 'Ogift'. Kallas 'Moster Nunnie' på bilden.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P012",
+      "firstName": "Gerda",
+      "fams": [
+        "R009"
+      ],
+      "lastName": "Lundqvist",
+      "maidenName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1878
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1961
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Markerad 'Mormor' på bilden. Björns farmors mor.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P013",
+      "firstName": "Oscar",
+      "fams": [
+        "R009"
+      ],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1874
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: V",
+        "Gift med Gerda Petree. Stamfar för Lundqvist-grenen.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P014",
+      "firstName": "Elis Gabriel",
+      "fams": [
+        "R010"
+      ],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1880
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1941
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P015",
+      "firstName": "Linnea",
+      "fams": [
+        "R010"
+      ],
+      "lastName": "Petree",
+      "maidenName": "Nilsson",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1883
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: V",
+        "Gift med Elis Gabriel Petree.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P016",
+      "firstName": "Elsa",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1882
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1932
+        }
+      },
+      "notes": [
+        "Generation: V",
+        "Märkt 'Ogift'.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R003"
+    },
+    {
+      "id": "P017",
+      "firstName": "Margit",
+      "fams": [
+        "R015"
+      ],
+      "lastName": "Otterberg",
+      "maidenName": "Lundqvist",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1902
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1989
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "Föräldrarna bekräftade av bilden: Gerda och Oscar Lundqvist.",
+        "Källa: Uppgift från Björn Otterberg + Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P018",
+      "firstName": "Ragnar",
+      "fams": [],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1901
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P019",
+      "firstName": "Torsten",
+      "fams": [
+        "R016"
+      ],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1904
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P020",
+      "firstName": "Alice",
+      "fams": [
+        "R016"
+      ],
+      "lastName": "Lundqvist",
+      "maidenName": "Hansson",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1911
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift med Torsten Lundqvist.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P021",
+      "firstName": "Hilding",
+      "fams": [
+        "R017"
+      ],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1909
+        }
+      },
+      "death": {
+        "date": {
+          "year": 1978
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P022",
+      "firstName": "Alva",
+      "fams": [
+        "R017"
+      ],
+      "lastName": "Lundqvist",
+      "maidenName": "Bergman",
+      "sex": "F",
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift med Hilding Lundqvist.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P023",
+      "firstName": "Rolf",
+      "fams": [],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1911
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Inte samma person som Rolf Otterberg.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P024",
+      "firstName": "Birgit",
+      "fams": [
+        "R018",
+        "R019"
+      ],
+      "maidenName": "Lundqvist",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1915
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift 1) Gunnar Sternudd, 2) Darry Törnberg.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P025",
+      "firstName": "Gunnar",
+      "fams": [
+        "R018"
+      ],
+      "lastName": "Sternudd",
+      "sex": "M",
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Birgits förste man.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P026",
+      "firstName": "Darry",
+      "fams": [
+        "R019"
+      ],
+      "lastName": "Törnberg",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1909
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Birgits andre man.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P027",
+      "firstName": "Ingrid",
+      "fams": [
+        "R020"
+      ],
+      "lastName": "Eklund",
+      "maidenName": "Lundqvist",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1912
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P028",
+      "firstName": "Josef",
+      "fams": [
+        "R020"
+      ],
+      "lastName": "Eklund",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1915
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift med Ingrid.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P029",
+      "firstName": "Torbjörn",
+      "fams": [
+        "R021"
+      ],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1920
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R009"
+    },
+    {
+      "id": "P030",
+      "firstName": "Gudrun",
+      "fams": [
+        "R021"
+      ],
+      "lastName": "Lundqvist",
+      "maidenName": "Eriksson",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1925
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift med Torbjörn Lundqvist.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P031",
+      "firstName": "Gustaf",
+      "fams": [
+        "R015"
+      ],
+      "lastName": "Otterberg",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1889
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift med Margit. Björns farfar.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P032",
+      "firstName": "Harold",
+      "fams": [
+        "IMPL1"
+      ],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1911
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P033",
+      "firstName": "Cecil",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1913
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P034",
+      "firstName": "Blanche",
+      "fams": [
+        "R022"
+      ],
+      "lastName": "Estrada",
+      "maidenName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1917
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift Estrada.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P035",
+      "firstName": "Estrada",
+      "fams": [
+        "R022"
+      ],
+      "sex": "M",
+      "notes": [
+        "Generation: VI",
+        "Gift med Blanche.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P036",
+      "firstName": "Gerold",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1919
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Kallad 'Jerry' på bilden.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P037",
+      "firstName": "Bernice Charlotte",
+      "fams": [
+        "R023"
+      ],
+      "lastName": "Ladyness",
+      "maidenName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1921
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P038",
+      "firstName": "?",
+      "fams": [
+        "R023"
+      ],
+      "lastName": "Ladyness",
+      "sex": "M",
+      "notes": [
+        "Generation: VI",
+        "Gift med Bernice Charlotte.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P039",
+      "firstName": "Raymond D.",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1922
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "På bilden står 'g.m.' men hustruns namn saknas.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P040",
+      "firstName": "Mary Agnes",
+      "fams": [
+        "R024"
+      ],
+      "lastName": "Cruz",
+      "maidenName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1924
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift Cruz.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P041",
+      "firstName": "?",
+      "fams": [
+        "R024"
+      ],
+      "lastName": "Cruz",
+      "sex": "M",
+      "notes": [
+        "Generation: VI",
+        "Gift med Mary Agnes.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P042",
+      "firstName": "Ruth",
+      "fams": [
+        "R025"
+      ],
+      "lastName": "Cortez",
+      "maidenName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1926
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "Gift Cortez.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P043",
+      "firstName": "?",
+      "fams": [
+        "R025"
+      ],
+      "lastName": "Cortez",
+      "sex": "M",
+      "notes": [
+        "Generation: VI",
+        "Gift med Ruth.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P044",
+      "firstName": "Richard",
+      "fams": [
+        "R026",
+        "R027"
+      ],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1929
+        }
+      },
+      "notes": [
+        "Generation: VI",
+        "Kallad 'Dick'. Gift två gånger.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P045",
+      "firstName": "Joyce",
+      "fams": [
+        "R026"
+      ],
+      "sex": "F",
+      "notes": [
+        "Generation: VI",
+        "Richards andra hustru.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P046",
+      "firstName": "Anna",
+      "fams": [
+        "R027"
+      ],
+      "lastName": "Abbey",
+      "sex": "F",
+      "notes": [
+        "Generation: VI",
+        "Richards första hustru.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P047",
+      "firstName": "Vivian",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1911
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R010"
+    },
+    {
+      "id": "P048",
+      "firstName": "Bernice",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1913
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Inte samma person som Bernice Charlotte.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R010"
+    },
+    {
+      "id": "P049",
+      "firstName": "Hazel",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1902
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R007"
+    },
+    {
+      "id": "P050",
+      "firstName": "Alice",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1905
+        }
+      },
+      "death": {
+        "confirmed": true
+      },
+      "notes": [
+        "Generation: VI",
+        "Inte samma person som Alice Hansson.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R007"
+    },
+    {
+      "id": "P051",
+      "firstName": "Catherine",
+      "fams": [],
+      "sex": "F",
+      "notes": [
+        "Generation: VI",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R008"
+    },
+    {
+      "id": "P052",
+      "firstName": "Levande",
+      "famc": "R015",
+      "fams": [
+        "R001"
+      ]
+    },
+    {
+      "id": "P053",
+      "firstName": "Eivor",
+      "fams": [
+        "R001"
+      ],
+      "lastName": "Otterberg",
+      "maidenName": "Nilson",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1934
+        }
+      },
+      "death": {
+        "date": {
+          "year": 2021
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Flicknamnet kommer från bilden.",
+        "Källa: Uppgift från Björn Otterberg + Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P054",
+      "firstName": "Britt",
+      "fams": [
+        "R030"
+      ],
+      "lastName": "Åman",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1938
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Gift Åman.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R016"
+    },
+    {
+      "id": "P055",
+      "firstName": "Anders",
+      "fams": [
+        "R030"
+      ],
+      "lastName": "Åman",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1935
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Gift med Britt.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P056",
+      "firstName": "Sverker",
+      "fams": [
+        "R031",
+        "R036"
+      ],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1941
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R016"
+    },
+    {
+      "id": "P057",
+      "firstName": "Lise-Lott",
+      "fams": [
+        "R031"
+      ],
+      "lastName": "Lundqvist",
+      "maidenName": "Stenfeldt",
+      "sex": "F",
+      "notes": [
+        "Generation: VII",
+        "Gift med Sverker Lundqvist.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P058",
+      "firstName": "Carin",
+      "fams": [
+        "R032"
+      ],
+      "lastName": "Jayewardene",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1946
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Gift Jayewardene.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R016"
+    },
+    {
+      "id": "P059",
+      "firstName": "Prasanna",
+      "fams": [
+        "R032"
+      ],
+      "lastName": "Jayewardene",
+      "sex": "M",
+      "notes": [
+        "Generation: VII",
+        "Gift med Carin.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P060",
+      "firstName": "Marianne",
+      "fams": [
+        "IMPL2"
+      ],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1943
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R020"
+    },
+    {
+      "id": "P061",
+      "firstName": "Bo",
+      "fams": [
+        "IMPL3"
+      ],
+      "lastName": "Eklund",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1940
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R020"
+    },
+    {
+      "id": "P062",
+      "firstName": "Inger",
+      "fams": [
+        "R033",
+        "R034"
+      ],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1940
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R020"
+    },
+    {
+      "id": "P063",
+      "firstName": "Åke",
+      "fams": [
+        "R033"
+      ],
+      "lastName": "Rydberg",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1938
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Gift med Inger.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P064",
+      "firstName": "Björn",
+      "fams": [
+        "R034"
+      ],
+      "lastName": "Martin",
+      "sex": "M",
+      "notes": [
+        "Generation: VII",
+        "Gift med Inger.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P065",
+      "firstName": "Åse",
+      "fams": [],
+      "lastName": "Ström",
+      "maidenName": "Lundqvist",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1957
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R021"
+    },
+    {
+      "id": "P066",
+      "firstName": "Mats",
+      "fams": [],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1960
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R021"
+    },
+    {
+      "id": "P067",
+      "firstName": "Jan",
+      "fams": [
+        "R035"
+      ],
+      "lastName": "Sternudd",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1938
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R018"
+    },
+    {
+      "id": "P068",
+      "firstName": "Julianna",
+      "fams": [
+        "R035"
+      ],
+      "lastName": "Sternudd",
+      "maidenName": "Weiss",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1942
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Gift med Jan Sternudd.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P069",
+      "firstName": "Gunilla",
+      "fams": [
+        "IMPL4"
+      ],
+      "lastName": "Sternudd",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1939
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R018"
+    },
+    {
+      "id": "P070",
+      "firstName": "Jerry",
+      "fams": [],
+      "lastName": "Törnberg",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1947
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Son i Birgits andra äktenskap.",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R019"
+    },
+    {
+      "id": "P071",
+      "firstName": "Wayne",
+      "fams": [],
+      "lastName": "Petree",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1951
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R027"
+    },
+    {
+      "id": "P072",
+      "firstName": "Deborah",
+      "fams": [],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1954
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R027"
+    },
+    {
+      "id": "P073",
+      "firstName": "Vicky",
+      "fams": [],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1957
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R027"
+    },
+    {
+      "id": "P074",
+      "firstName": "Shelly",
+      "fams": [],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1960
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R027"
+    },
+    {
+      "id": "P075",
+      "firstName": "Norma",
+      "fams": [],
+      "sex": "F",
+      "notes": [
+        "Generation: VII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R023"
+    },
+    {
+      "id": "P076",
+      "firstName": "Patricia Jean",
+      "fams": [
+        "IMPL5"
+      ],
+      "lastName": "Frazier",
+      "maidenName": "Petree",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1936
+        }
+      },
+      "death": {
+        "date": {
+          "year": 2019
+        }
+      },
+      "notes": [
+        "Generation: VII",
+        "Källa: https://www.wallinfuneralhome.com/obituaries/Patricia-Jean-Frazier?obId=4025852"
+      ],
+      "famc": "IMPL1"
+    },
+    {
+      "id": "P077",
+      "firstName": "Irja",
+      "fams": [
+        "R036"
+      ],
+      "sex": "F",
+      "notes": [
+        "Generation: VII",
+        "Gift med Sverker,  P104",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ]
+    },
+    {
+      "id": "P078",
+      "firstName": "Levande",
+      "famc": "R001",
+      "fams": [
+        "R002"
+      ]
+    },
+    {
+      "id": "P079",
+      "firstName": "Levande",
+      "famc": "R001",
+      "fams": [
+        "R040"
+      ]
+    },
+    {
+      "id": "P080",
+      "firstName": "Levande",
+      "famc": "R001",
+      "fams": [
+        "R039"
+      ]
+    },
+    {
+      "id": "P081",
+      "firstName": "Levande",
+      "famc": "R001",
+      "fams": [
+        "R037",
+        "R038"
+      ]
+    },
+    {
+      "id": "P082",
+      "firstName": "Levande",
+      "fams": [
+        "R002"
+      ]
+    },
+    {
+      "id": "P083",
+      "firstName": "Eva-Lena",
+      "fams": [],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1967
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "IMPL2"
+    },
+    {
+      "id": "P084",
+      "firstName": "Anna",
+      "fams": [],
+      "lastName": "Rydberg",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1963
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R033"
+    },
+    {
+      "id": "P085",
+      "firstName": "Maria",
+      "fams": [],
+      "lastName": "Rydberg",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1963
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R033"
+    },
+    {
+      "id": "P086",
+      "firstName": "Mattias",
+      "fams": [],
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1970
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R034"
+    },
+    {
+      "id": "P087",
+      "firstName": "Charlotte",
+      "fams": [],
+      "lastName": "Åman",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1961
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R030"
+    },
+    {
+      "id": "P088",
+      "firstName": "Magnus",
+      "fams": [],
+      "lastName": "Åman",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1963
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R030"
+    },
+    {
+      "id": "P089",
+      "firstName": "Susanne",
+      "fams": [],
+      "lastName": "Åman",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1966
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R030"
+    },
+    {
+      "id": "P090",
+      "firstName": "Lise-Lott",
+      "fams": [],
+      "lastName": "Eklund",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1971
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "IMPL3"
+    },
+    {
+      "id": "P091",
+      "firstName": "Danielle",
+      "fams": [],
+      "lastName": "Jayewardene",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1978
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R032"
+    },
+    {
+      "id": "P092",
+      "firstName": "Adrian",
+      "fams": [],
+      "lastName": "Jayewardene",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1974
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R032"
+    },
+    {
+      "id": "P093",
+      "firstName": "Linnea",
+      "fams": [],
+      "lastName": "Lundqvist",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1980
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R036"
+    },
+    {
+      "id": "P094",
+      "firstName": "Emmy",
+      "fams": [],
+      "lastName": "Lundqvist",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1983
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R036"
+    },
+    {
+      "id": "P095",
+      "firstName": "Martin",
+      "fams": [],
+      "lastName": "Lundqvist",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1973
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R031"
+    },
+    {
+      "id": "P096",
+      "firstName": "Annika",
+      "fams": [],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1972
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "IMPL2"
+    },
+    {
+      "id": "P097",
+      "firstName": "Katarina",
+      "fams": [],
+      "lastName": "Sternudd",
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1969
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "R035"
+    },
+    {
+      "id": "P098",
+      "firstName": "David",
+      "fams": [],
+      "lastName": "Anderson",
+      "sex": "M",
+      "birth": {
+        "date": {
+          "year": 1965
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "IMPL4"
+    },
+    {
+      "id": "P099",
+      "firstName": "Pia",
+      "fams": [],
+      "sex": "F",
+      "birth": {
+        "date": {
+          "year": 1968
+        }
+      },
+      "notes": [
+        "Generation: VIII",
+        "Källa: Handskrivet släktträd (foto), tolkat 2026-07-27"
+      ],
+      "famc": "IMPL3"
+    },
+    {
+      "id": "P100",
+      "firstName": "Levande",
+      "famc": "IMPL5",
+      "fams": [
+        "IMPL6"
+      ]
+    },
+    {
+      "id": "P101",
+      "firstName": "Levande",
+      "fams": [
+        "R038"
+      ]
+    },
+    {
+      "id": "P102",
+      "firstName": "Levande",
+      "fams": [
+        "R037"
+      ]
+    },
+    {
+      "id": "P103",
+      "firstName": "Levande",
+      "fams": [
+        "R039"
+      ]
+    },
+    {
+      "id": "P104",
+      "firstName": "Levande",
+      "fams": [
+        "R040"
+      ]
+    },
+    {
+      "id": "P105",
+      "firstName": "Levande",
+      "famc": "R002"
+    },
+    {
+      "id": "P106",
+      "firstName": "Levande",
+      "famc": "R002",
+      "fams": [
+        "R045"
+      ]
+    },
+    {
+      "id": "P107",
+      "firstName": "Levande",
+      "famc": "R002"
+    },
+    {
+      "id": "P108",
+      "firstName": "Levande",
+      "famc": "R002"
+    },
+    {
+      "id": "P109",
+      "firstName": "Levande",
+      "famc": "IMPL6"
+    },
+    {
+      "id": "P110",
+      "firstName": "Levande",
+      "famc": "R038",
+      "fams": [
+        "R041"
+      ]
+    },
+    {
+      "id": "P111",
+      "firstName": "Levande",
+      "famc": "R038",
+      "fams": [
+        "R042"
+      ]
+    },
+    {
+      "id": "P112",
+      "firstName": "Levande",
+      "famc": "R038",
+      "fams": [
+        "R043"
+      ]
+    },
+    {
+      "id": "P113",
+      "firstName": "Levande",
+      "famc": "R039",
+      "fams": [
+        "R044"
+      ]
+    },
+    {
+      "id": "P114",
+      "firstName": "Levande",
+      "famc": "R039",
+      "fams": [
+        "IMPL7"
+      ]
+    },
+    {
+      "id": "P115",
+      "firstName": "Levande",
+      "famc": "R039"
+    },
+    {
+      "id": "P116",
+      "firstName": "Levande",
+      "famc": "R040"
+    },
+    {
+      "id": "P117",
+      "firstName": "Levande",
+      "famc": "R040"
+    },
+    {
+      "id": "P118",
+      "firstName": "Levande",
+      "fams": [
+        "R041"
+      ]
+    },
+    {
+      "id": "P119",
+      "firstName": "Levande",
+      "fams": [
+        "R042"
+      ]
+    },
+    {
+      "id": "P120",
+      "firstName": "Levande",
+      "fams": [
+        "R043"
+      ]
+    },
+    {
+      "id": "P121",
+      "firstName": "Levande",
+      "fams": [
+        "R044"
+      ]
+    },
+    {
+      "id": "P122",
+      "firstName": "Levande",
+      "fams": [
+        "IMPL7"
+      ]
+    },
+    {
+      "id": "P123",
+      "firstName": "Levande",
+      "fams": [
+        "R045"
+      ]
+    },
+    {
+      "id": "P124",
+      "firstName": "Levande",
+      "famc": "R043"
+    },
+    {
+      "id": "P125",
+      "firstName": "Levande",
+      "famc": "R043"
+    },
+    {
+      "id": "P126",
+      "firstName": "Levande",
+      "famc": "IMPL7"
+    },
+    {
+      "id": "P127",
+      "firstName": "Levande",
+      "famc": "IMPL7"
+    }
+  ],
+  "fams": [
+    {
+      "id": "R001",
+      "children": [
+        "P078",
+        "P079",
+        "P080",
+        "P081"
+      ],
+      "husb": "P052",
+      "wife": "P053"
+    },
+    {
+      "id": "R002",
+      "children": [
+        "P105",
+        "P106",
+        "P107",
+        "P108"
+      ],
+      "husb": "P078",
+      "wife": "P082"
+    },
+    {
+      "id": "R003",
+      "children": [
+        "P003",
+        "P004",
+        "P006",
+        "P007",
+        "P008",
+        "P010",
+        "P011",
+        "P012",
+        "P014",
+        "P016"
+      ],
+      "husb": "P001",
+      "wife": "P002"
+    },
+    {
+      "id": "R007",
+      "children": [
+        "P049",
+        "P050"
+      ],
+      "husb": "P004",
+      "wife": "P005"
+    },
+    {
+      "id": "R008",
+      "children": [
+        "P032",
+        "P033",
+        "P034",
+        "P036",
+        "P037",
+        "P039",
+        "P040",
+        "P042",
+        "P044",
+        "P051"
+      ],
+      "husb": "P008",
+      "wife": "P009"
+    },
+    {
+      "id": "R009",
+      "children": [
+        "P017",
+        "P018",
+        "P019",
+        "P021",
+        "P023",
+        "P024",
+        "P027",
+        "P029"
+      ],
+      "husb": "P013",
+      "wife": "P012"
+    },
+    {
+      "id": "R010",
+      "children": [
+        "P047",
+        "P048"
+      ],
+      "husb": "P014",
+      "wife": "P015"
+    },
+    {
+      "id": "R015",
+      "children": [
+        "P052"
+      ],
+      "husb": "P031",
+      "wife": "P017"
+    },
+    {
+      "id": "R016",
+      "children": [
+        "P054",
+        "P056",
+        "P058"
+      ],
+      "husb": "P019",
+      "wife": "P020"
+    },
+    {
+      "id": "R017",
+      "children": [],
+      "husb": "P021",
+      "wife": "P022"
+    },
+    {
+      "id": "R018",
+      "children": [
+        "P067",
+        "P069"
+      ],
+      "husb": "P025",
+      "wife": "P024"
+    },
+    {
+      "id": "R019",
+      "children": [
+        "P070"
+      ],
+      "husb": "P026",
+      "wife": "P024"
+    },
+    {
+      "id": "R020",
+      "children": [
+        "P060",
+        "P061",
+        "P062"
+      ],
+      "husb": "P028",
+      "wife": "P027"
+    },
+    {
+      "id": "R021",
+      "children": [
+        "P065",
+        "P066"
+      ],
+      "husb": "P029",
+      "wife": "P030"
+    },
+    {
+      "id": "R022",
+      "children": [],
+      "husb": "P035",
+      "wife": "P034"
+    },
+    {
+      "id": "R023",
+      "children": [
+        "P075"
+      ],
+      "husb": "P038",
+      "wife": "P037"
+    },
+    {
+      "id": "R024",
+      "children": [],
+      "husb": "P041",
+      "wife": "P040"
+    },
+    {
+      "id": "R025",
+      "children": [],
+      "husb": "P043",
+      "wife": "P042"
+    },
+    {
+      "id": "R026",
+      "children": [],
+      "husb": "P044",
+      "wife": "P045"
+    },
+    {
+      "id": "R027",
+      "children": [
+        "P071",
+        "P072",
+        "P073",
+        "P074"
+      ],
+      "husb": "P044",
+      "wife": "P046"
+    },
+    {
+      "id": "R030",
+      "children": [
+        "P087",
+        "P088",
+        "P089"
+      ],
+      "husb": "P055",
+      "wife": "P054"
+    },
+    {
+      "id": "R031",
+      "children": [
+        "P095"
+      ],
+      "husb": "P056",
+      "wife": "P057"
+    },
+    {
+      "id": "R032",
+      "children": [
+        "P091",
+        "P092"
+      ],
+      "husb": "P059",
+      "wife": "P058"
+    },
+    {
+      "id": "R033",
+      "children": [
+        "P084",
+        "P085"
+      ],
+      "husb": "P063",
+      "wife": "P062"
+    },
+    {
+      "id": "R034",
+      "children": [
+        "P086"
+      ],
+      "husb": "P064",
+      "wife": "P062"
+    },
+    {
+      "id": "R035",
+      "children": [
+        "P097"
+      ],
+      "husb": "P067",
+      "wife": "P068"
+    },
+    {
+      "id": "R036",
+      "children": [
+        "P093",
+        "P094"
+      ],
+      "husb": "P056",
+      "wife": "P077"
+    },
+    {
+      "id": "R037",
+      "children": [],
+      "wife": "P081",
+      "husb": "P102"
+    },
+    {
+      "id": "R038",
+      "children": [
+        "P110",
+        "P111",
+        "P112"
+      ],
+      "wife": "P081",
+      "husb": "P101"
+    },
+    {
+      "id": "R039",
+      "children": [
+        "P113",
+        "P114",
+        "P115"
+      ],
+      "wife": "P080",
+      "husb": "P103"
+    },
+    {
+      "id": "R040",
+      "children": [
+        "P116",
+        "P117"
+      ],
+      "wife": "P079",
+      "husb": "P104"
+    },
+    {
+      "id": "R041",
+      "children": [],
+      "husb": "P110",
+      "wife": "P118"
+    },
+    {
+      "id": "R042",
+      "children": [],
+      "husb": "P111",
+      "wife": "P119"
+    },
+    {
+      "id": "R043",
+      "children": [
+        "P124",
+        "P125"
+      ],
+      "husb": "P112",
+      "wife": "P120"
+    },
+    {
+      "id": "R044",
+      "children": [],
+      "husb": "P113",
+      "wife": "P121"
+    },
+    {
+      "id": "R045",
+      "children": [],
+      "husb": "P106",
+      "wife": "P123"
+    },
+    {
+      "id": "IMPL1",
+      "children": [
+        "P076"
+      ],
+      "husb": "P032"
+    },
+    {
+      "id": "IMPL2",
+      "children": [
+        "P083",
+        "P096"
+      ],
+      "wife": "P060"
+    },
+    {
+      "id": "IMPL3",
+      "children": [
+        "P090",
+        "P099"
+      ],
+      "husb": "P061"
+    },
+    {
+      "id": "IMPL4",
+      "children": [
+        "P098"
+      ],
+      "wife": "P069"
+    },
+    {
+      "id": "IMPL5",
+      "children": [
+        "P100"
+      ],
+      "wife": "P076"
+    },
+    {
+      "id": "IMPL6",
+      "children": [
+        "P109"
+      ],
+      "wife": "P100"
+    },
+    {
+      "id": "IMPL7",
+      "husb": "P114",
+      "wife": "P122",
+      "children": [
+        "P126",
+        "P127"
+      ]
+    }
+  ]
+}

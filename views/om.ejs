@@ -15,6 +15,7 @@
       </p>
       <nav>
         <a href="/?lang=<%= lang %>"><%= lang === 'en' ? 'All letters' : 'Alla brev' %></a>
+        <% if (autentiserad) { %><a href="/slakt?lang=<%= lang %>"><%= lang === 'en' ? 'Family tree' : 'Släktträd' %></a><% } %>
         <a href="/gastbok?lang=<%= lang %>"><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %></a>
         <a href="/om?lang=<%= lang %>" class="aktiv-nav"><%= lang === 'en' ? 'About' : 'Om' %></a>
         <a href="/logout"><%= lang === 'en' ? 'Log out' : 'Logga ut' %></a>

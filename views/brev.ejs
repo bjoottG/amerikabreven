@@ -16,6 +16,7 @@
       </p>
       <nav>
         <a href="/?lang=<%= lang %>"><%= lang === 'en' ? 'All letters' : 'Alla brev' %></a>
+        <% if (autentiserad) { %><a href="/slakt?lang=<%= lang %>"><%= lang === 'en' ? 'Family tree' : 'Släktträd' %></a><% } %>
         <a href="/gastbok?lang=<%= lang %>"><%= lang === 'en' ? 'Guestbook' : 'Gästbok' %></a>
         <a href="/om?lang=<%= lang %>"><%= lang === 'en' ? 'About' : 'Om' %></a>
         <a href="/logout"><%= lang === 'en' ? 'Log out' : 'Logga ut' %></a>
@@ -47,7 +48,7 @@
         <div class="brev-info">
           <span>&#9998; <%= brevet.avsandare %></span>
           <span>&#128197; <%= lang === 'en' ? brevet.datumEn : brevet.datumSv %></span>
-          <span>&#9992; <%= brevet.ort %></span>
+          <span>&#9993; <%= brevet.ort %></span>
         </div>
       </div>
 

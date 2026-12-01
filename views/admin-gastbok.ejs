@@ -15,6 +15,7 @@
         <a href="/">Breven</a>
         <a href="/admin/gastbok" class="aktiv-nav">Gästbok</a>
         <a href="/admin/loggar">Loggar</a>
+        <a href="/admin/slakt">Släktträd</a>
         <a href="/admin/logout">Avsluta admin</a>
       </nav>
     </div>
@@ -37,6 +38,19 @@
             <span class="admin-status"><%= e.godkand ? '✓ Synlig' : '✗ Dold' %></span>
           </div>
           <div class="admin-inlagg-text"><%= e.meddelande %></div>
+          <% if (e.bilder && e.bilder.length > 0) { %>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
+              <% e.bilder.forEach(b => { %>
+                <figure style="margin:0;">
+                  <a href="<%= b.url %>" target="_blank" rel="noopener">
+                    <img src="<%= b.url %>" alt="<%= b.bildtext || '' %>"
+                      style="width:100px;height:72px;object-fit:cover;border-radius:3px;border:1px solid var(--linje);display:block;">
+                  </a>
+                  <% if (b.bildtext) { %><figcaption style="font-size:0.75rem;color:var(--text-ljus);font-style:italic;max-width:100px;"><%= b.bildtext %></figcaption><% } %>
+                </figure>
+              <% }) %>
+            </div>
+          <% } %>
           <div class="admin-knappar">
             <form method="POST" action="/admin/gastbok/toggle/<%= e.id %>" style="display:inline">
               <button type="submit" class="admin-knapp admin-knapp-toggle">
